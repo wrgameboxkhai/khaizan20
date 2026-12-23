@@ -44,7 +44,7 @@ window.onunhandledrejection = function (event) {
   }
 
   logger.error(msg);
-  logger.info('Exploit failed, shutdown your console then try again !!');
+  window.wobkotExploitFail('Exploit failed, shutdown your console then try again !!');
   return false;
 };
 
@@ -76,17 +76,7 @@ async function main() {
 
   version.init();
 
-  switch (version.console) {
-    case 4:
-      await load_script('src/ps4/impl.js');
-      break;
-    case 5:
-      await load_script('src/ps5/impl.js');
-      break;
-    default:
-      throw new Error(`Unsupported console ${version.console}`);
-  }
-
+  await load_script('src/ps4/impl.js');
   await load_script('src/userland.js');
   await userland_main();
 

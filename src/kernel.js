@@ -628,12 +628,10 @@ async function kernel_main() {
   if (fn.setuid.invoke(0) === -1) {
     jailbreak();
 
-    notify('Jb by wrgamebox!!');
+    notify('JB by WRGAMEBOX !!');
 
     await post_jailbreak();
   }
-
-  logger.info('===END===');
 }
 //#endregion
 //#region Structs

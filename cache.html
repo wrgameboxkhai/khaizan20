@@ -1,133 +1,21 @@
-<!doctype html>
-<html lang="id" manifest="wobkot.cache">
+<html manifest="wobkot.cache">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WR GAMEBOX | Caching Offline...</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 20px;
-      color: #f0f6ff;
-      background-color: #050b1a;
-      background-image: linear-gradient(135deg, rgba(4, 10, 26, 0.86), rgba(7, 18, 44, 0.82)), url("img.jpg");
-      background-size: cover;
-      background-position: center;
-      font-family: "Segoe UI", Inter, system-ui, sans-serif;
-    }
-    .card {
-      width: min(460px, 100%);
-      padding: 28px;
-      border-radius: 20px;
-      background: rgba(10, 22, 48, 0.82);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      backdrop-filter: blur(16px);
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-    }
-    .badge {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: rgba(251, 191, 36, 0.16);
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      color: #fbbf24;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-    }
-    h1 {
-      margin: 14px 0 6px;
-      font-size: 26px;
-      font-weight: 900;
-      letter-spacing: 0.04em;
-    }
-    h1 span { color: #fbbf24; }
-    p { margin: 0 0 18px; color: #cbd8ee; font-size: 13px; }
-    .bar-wrap {
-      width: 100%;
-      height: 12px;
-      border-radius: 999px;
-      background: rgba(4, 10, 24, 0.9);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      overflow: hidden;
-      margin-bottom: 12px;
-    }
-    .bar-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #38bdf8, #fbbf24);
-      transition: width 0.25s ease;
-    }
-    #status {
-      font-size: 12px;
-      font-weight: 700;
-      color: #38bdf8;
-      letter-spacing: 0.06em;
-    }
-    .contact {
-      margin-top: 18px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(148, 163, 184, 0.2);
-      font-size: 11px;
-      color: #94a8c9;
-    }
-  </style>
+<title>WR GAMEBOX · Offline Setup</title>
+<style>
+body{background:radial-gradient(ellipse at 50% 10%,#382900,#080808 65%);color:#fff4c2;font:700 22px Arial,sans-serif;text-align:center;margin:0;overflow:hidden;}
+.info{position:relative;top:39%;padding:20px;color:#ffd21a;text-shadow:0 0 18px #d99b00;}
+</style>
+<script>
+history.replaceState(null,null,'index.html');var histlength=history.length;history.go(-histlength);
+function DLProgress(e){Percent=(Math.round(e.loaded / e.total * 100));msgs.innerHTML="WR GAMEBOX · MENYIAPKAN CACHE OFFLINE ... " + Percent + "%"};
+function DisplayCacheProgress(){
+setTimeout(function(){msgs.innerHTML="WR GAMEBOX · CACHE BERHASIL DIPASANG ✔";},2000);
+setTimeout(function(){msgs.innerHTML="TUTUP DAN BUKA KEMBALI BROWSER ...";},3500);
+}
+window.applicationCache.addEventListener("progress",DLProgress,false);window.applicationCache.oncached=function(e){DisplayCacheProgress();};window.applicationCache.onupdateready=function(e){DisplayCacheProgress();};
+</script>
 </head>
-<body>
-  <div class="card">
-    <span class="badge">OFFLINE CACHE INSTALLER</span>
-    <h1>WR <span>GAMEBOX</span></h1>
-    <p>Menyimpan data sistem ke cache browser PS4 agar dapat digunakan tanpa internet...</p>
-    <div class="bar-wrap"><div class="bar-fill" id="progress"></div></div>
-    <div id="status">Memulai caching...</div>
-    <div class="contact">IG: @wr_gameboxpadang · WA: 083821345513</div>
-  </div>
-
-  <script>
-    var statusEl = document.getElementById("status");
-    var barEl = document.getElementById("progress");
-
-    if (window.applicationCache) {
-      var appCache = window.applicationCache;
-
-      appCache.addEventListener("progress", function (e) {
-        if (e.lengthComputable) {
-          var pct = Math.round((e.loaded / e.total) * 100);
-          barEl.style.width = pct + "%";
-          statusEl.textContent = "Menyimpan file: " + pct + "% (" + e.loaded + "/" + e.total + ")";
-        }
-      }, false);
-
-      appCache.addEventListener("cached", function () {
-        barEl.style.width = "100%";
-        statusEl.textContent = "Cache selesai! Mengalihkan ke WR GAMEBOX...";
-        setTimeout(function () { window.location.replace("index.html"); }, 1000);
-      }, false);
-
-      appCache.addEventListener("noupdate", function () {
-        barEl.style.width = "100%";
-        statusEl.textContent = "Sistem sudah terbaru! Mengalihkan...";
-        setTimeout(function () { window.location.replace("index.html"); }, 800);
-      }, false);
-
-      appCache.addEventListener("updateready", function () {
-        barEl.style.width = "100%";
-        statusEl.textContent = "Pembaruan siap! Memuat ulang...";
-        setTimeout(function () { window.location.replace("index.html"); }, 800);
-      }, false);
-
-      appCache.addEventListener("error", function () {
-        statusEl.textContent = "Gagal caching atau sudah ter-cache. Membuka halaman utama...";
-        setTimeout(function () { window.location.replace("index.html"); }, 1500);
-      }, false);
-    } else {
-      window.location.replace("index.html");
-    }
-  </script>
+<body style=overflow:hidden>
+<div id=msgs class=info style='-webkit-font-feature-settings:"tnum";font-feature-settings:"tnum";'></div>
 </body>
 </html>

@@ -1,24 +1,22 @@
 CACHE MANIFEST
-# v3 - WR GAMEBOX background and logo 2026-12-16
-# Generated on 2026-12-07 13:05:07.668981
+# v1
+# Generated on 2026-12-23 10:18:29.094181
 
 CACHE:
+assets/wrgamebox-background.webp
+assets/wrgamebox-logo.webp
 cache.html
 index.html
-assets/background.webp
-assets/wrgamebox.webp
-src/userland.js
 src/kernel.js
-src/worker.js
-src/lapse.js
-src/misc.js
-src/thread.js
 src/main.js
+src/misc.js
+src/payload/goldhen.bin
+src/payload/nexhen.bin
 src/ps4/afterglow.js
 src/ps4/impl.js
-src/ps4/payload.bin
-src/ps5/relapse.js
-src/ps5/impl.js
+src/thread.js
+src/userland.js
+src/worker.js
 
 NETWORK:
 *
