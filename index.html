@@ -454,6 +454,124 @@
     @media(max-width:900px){.topbar{align-items:flex-start}.top-controls{width:100%}.meta-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
     @media(max-width:640px){.contact-bar{padding:12px;align-items:flex-start}.contact-links{width:100%;display:grid;grid-template-columns:1fr}.contact-link{width:100%;font-size:12px}.contact-note{font-size:9px}body{padding:12px 10px 24px}.topbar{padding:12px;margin-bottom:14px}.brand-mark{width:52px;height:52px}.brand-name{font-size:16px}.top-controls{gap:7px}.control-picker{padding:5px 7px}.control-picker label{font-size:9px}.control-select{max-width:130px;font-size:11px}.top-status{font-size:10px}.hero{padding:25px 19px;border-radius:18px}.hero .intro{font-size:12px}.meta-grid{grid-template-columns:1fr;gap:10px}.meta-card{padding:14px 15px}.terminal-card{border-radius:15px}.terminal-head{padding:0 12px}.terminal-foot{padding:9px 12px;font-size:8px}.footer{font-size:9px}}
 
+  
+    /* ===== VERSION 03 / WR GAMEBOX ARCADE ARENA ===== */
+    :root {
+      --accent:#ffd21a;
+      --accent-border:rgba(255,210,26,.42);
+      --panel:rgba(13,16,24,.94);
+      --panel-2:rgba(7,10,17,.92);
+      --line:rgba(255,210,26,.19);
+    }
+    body {
+      padding:22px clamp(10px,2.8vw,38px) 34px;
+      background:
+        radial-gradient(ellipse at 10% 0%,rgba(0,124,255,.13),transparent 34%),
+        radial-gradient(ellipse at 90% 85%,rgba(255,177,0,.10),transparent 38%),
+        #07090e;
+    }
+    /* Explicitly remove the old full-page artwork background */
+    body:before { background:linear-gradient(135deg,#080b12,#050609) !important; opacity:1 !important; }
+    body:after { opacity:.45; }
+    .shell {
+      width:min(1220px,100%);
+      display:grid;
+      grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);
+      grid-template-areas:
+        "head head"
+        "hero hero"
+        "contact contact"
+        "stats console"
+        "foot foot";
+      gap:17px 20px;
+      align-items:stretch;
+    }
+    .topbar {grid-area:head;margin:0;padding:13px 17px;border:1px solid var(--line);border-radius:15px;background:rgba(8,11,17,.94);box-shadow:0 12px 35px #0008;}
+    .hero {
+      grid-area:hero; position:relative; isolation:isolate; overflow:hidden;
+      min-height:310px; margin:0; padding:clamp(24px,4vw,48px);
+      display:flex; flex-direction:column; justify-content:center;
+      border:1px solid rgba(255,205,20,.42); border-radius:20px;
+      background:linear-gradient(90deg,#090c13 0%,rgba(9,12,19,.98) 38%,rgba(9,12,19,.62) 70%,rgba(9,12,19,.24));
+      box-shadow:0 20px 55px #0009,inset 4px 0 #ffd21a;
+    }
+    /* Dedicated WR GAMEBOX artwork: place this file in the site's assets folder */
+    .hero:before {
+      content:"";
+      position:absolute;
+      z-index:-1;
+      top:0; right:0; bottom:0;
+      width:100%;
+      background-image:url("assets/wrgamebox-webkit-banner.png");
+      background-size:cover;
+      background-position:center;
+      background-repeat:no-repeat;
+      opacity:.96;
+    }
+    .hero:after {
+      content:"";position:absolute;z-index:-1;inset:0;
+      background:linear-gradient(90deg,#090c13 0%,rgba(9,12,19,.82) 40%,transparent 100%);
+      pointer-events:none;
+    }
+    .eyebrow {position:relative;z-index:1;color:#ffd21a;font-size:10px;letter-spacing:.22em;font-weight:850;}
+    h1 {position:relative;z-index:1;max-width:620px;margin:13px 0;font-size:clamp(36px,6vw,68px);line-height:.98;letter-spacing:-.055em;font-weight:1000;text-shadow:0 4px 24px #000;}
+    h1 span {color:#ffd21a;text-shadow:0 0 25px rgba(255,190,0,.35);}
+    .intro {position:relative;z-index:1;max-width:500px;color:#d0d5df;font-size:13px;line-height:1.75;}
+    .contact-bar {grid-area:contact;margin:0;padding:13px 17px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(100deg,rgba(31,25,10,.88),rgba(8,11,17,.96));}
+    .meta-grid {grid-area:stats;display:flex;flex-direction:column;gap:12px;margin:0;}
+    .meta-card {min-height:132px;padding:17px;border:1px solid rgba(255,205,26,.22);border-radius:15px;background:linear-gradient(140deg,rgba(27,28,31,.96),rgba(8,11,17,.98));box-shadow:0 12px 28px #0007;}
+    .meta-card:before {content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;background:linear-gradient(#ffd21a,#ff7800);border-radius:0 4px 4px 0;}
+    .meta-card:hover {transform:translateY(-3px);border-color:rgba(255,210,26,.7);}
+    .meta-icon {width:32px;height:32px;border-radius:9px;}
+    .meta-label {color:#c8bd9d;letter-spacing:.14em;}
+    .meta-value {font-size:21px;}
+    .rate-pct {color:#ffd21a;font-size:26px;}
+    .terminal-card {grid-area:console;min-width:0;display:flex;flex-direction:column;margin:0;border:1px solid rgba(255,205,26,.38);border-radius:16px;background:#05070c;box-shadow:0 20px 55px #0009;}
+    .terminal-head {height:54px;flex:0 0 auto;padding:0 16px;background:linear-gradient(90deg,#2b220b,#10131b);border-bottom:1px solid var(--line);}
+    .terminal-title {font-size:11px;letter-spacing:.13em;}
+    .terminal-tag {padding:6px 8px;border:1px solid var(--line);border-radius:5px;color:#ffd21a;}
+    .terminal-body {height:auto;min-height:400px;flex:1;padding:9px;background:radial-gradient(ellipse at 0 0,rgba(255,198,0,.055),transparent 55%),#05070c;}
+    #console {padding:14px;border:1px solid rgba(255,210,26,.08);border-radius:8px;font-size:11px;line-height:1.8;}
+    .terminal-foot {padding:10px 15px;border-top:1px solid var(--line);}
+    .term-log-label,.term-foot-output,.term-foot-hint {color:#ffd21a;}
+    .footer {grid-area:foot;margin:0;padding:12px;border-top:1px solid var(--line);font-size:9px;}
+    .brand-mark {border-radius:12px;}
+    .control-picker {border-radius:9px;}
+    .control-select {border-radius:7px;}
+    .top-status {border-radius:8px;}
+    .contact-link {border-radius:9px;}
+    @media(max-width:850px) {
+      .shell {grid-template-columns:1fr;grid-template-areas:"head" "hero" "contact" "stats" "console" "foot";gap:13px;}
+      .meta-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));}
+      .terminal-body {min-height:280px;}
+    }
+    @media(max-width:620px) {
+      body {padding:10px 9px 22px;}
+      .topbar {padding:11px;gap:12px;}
+      .brand-mark {width:49px;height:49px;}
+      .brand-name {font-size:16px;}
+      .brand-sub {font-size:8px;}
+      .top-controls {width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;}
+      .control-picker {min-width:0;justify-content:space-between;padding:5px 7px;}
+      .control-select {max-width:105px;min-width:0;font-size:10px;}
+      .top-status {grid-column:1/-1;justify-content:center;}
+      .hero {min-height:255px;padding:24px 17px;border-radius:15px;}
+      .hero:before {width:100%;opacity:.82;background-position:58% center;mask-image:linear-gradient(90deg,transparent,#000 60%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 60%);}
+      .hero:after {background:linear-gradient(90deg,rgba(9,12,19,.96),rgba(9,12,19,.68) 72%,rgba(9,12,19,.35));}
+      h1 {font-size:clamp(34px,10vw,48px);}
+      .intro {font-size:11px;max-width:95%;}
+      .contact-bar {padding:12px;}
+      .contact-links {width:100%;display:grid;grid-template-columns:1fr;}
+      .contact-link {width:100%;}
+      .meta-grid {grid-template-columns:1fr;gap:9px;}
+      .meta-card {min-height:120px;padding:14px;}
+      .terminal-head {height:47px;padding:0 11px;}
+      .terminal-body {min-height:220px;padding:6px;}
+      #console {font-size:10px;padding:10px;}
+      .terminal-foot {flex-direction:column;gap:5px;font-size:8px;}
+      .footer {font-size:8px;line-height:1.6;}
+    }
+
   </style>
   <!-- Main Project -->
   <script>
